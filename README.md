@@ -11,6 +11,7 @@ A static page with no server code and no database:
 - `site/index.html` holds the intro, quiz and result views (hash routes: none, `#questions`, `#resultat`).
 - `site/diagnostic.js` holds the 64 questions, their scoring letters and `diagnose()`. Answers are scored in the browser and saved in `localStorage`, so visitors can stop and resume. Nothing is sent anywhere.
 - `site/diagnostic.css` follows the libertarien.net design (flame gradient, IBM Plex Sans, Bricolage Grotesque) with light and dark modes.
+- `site/barre.js` is the top bar of libertarien.net, a copy of `barre.js` of the Naufrages project: change it there, copy it here and raise its `?v=` in `index.html`.
 - `site/.htaccess` sets HTTPS and caching, and keeps libertarien.net's single-page fallback away from `/QuizLiberal/`.
 
 ## Preview locally

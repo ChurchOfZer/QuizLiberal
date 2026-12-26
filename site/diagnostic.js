@@ -342,6 +342,15 @@
     el.resultTitle.focus({ preventScroll: true });
   }
 
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText('https://www.quizliberal.xyz');
+      toast('Adresse copiée dans le presse-papiers');
+    } catch (e) {
+      toast('Adresse à partager : www.quizliberal.xyz');
+    }
+  }
+
   let toastTimer = 0;
   function toast(message) {
     clearTimeout(toastTimer);
@@ -370,6 +379,7 @@
       case 'start': state = blank(); save(); goTo('#questions'); break;
       case 'resume': goTo('#questions'); break;
       case 'restart': restart(); break;
+      case 'copy-address': copyAddress(); break;
       case 'prev': goQuestion(state.index - 1); break;
       case 'next': goQuestion(state.index + 1); break;
       case 'first-missing': goQuestion(firstUnanswered()); break;

@@ -19,14 +19,15 @@
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="diagnostic.css?v=3">
-  <script src="diagnostic.js?v=2" defer></script>
+  <link rel="stylesheet" href="diagnostic.css?v=4">
+  <script src="diagnostic.js?v=3" defer></script>
   <script src="/partager.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
 
-  <header class="site-header">
+  <!-- Replaced by the bar of libertarien.net (barre.js), except without JavaScript -->
+  <header class="site-header" data-barre-remplace>
     <div class="page site-header-row">
       <a class="brand" href="/" aria-label="Mouvement des Libertariens, accueil">
         <img src="logo.svg" width="36" height="36" alt="">
@@ -35,6 +36,7 @@
       <span class="header-tag">Diagnostic libéral</span>
     </div>
   </header>
+  <script src="barre.js?v=1"></script>
 
   <!-- Quiz progress: shown while answering -->
   <div class="quiz-bar" id="quiz-bar" hidden>
@@ -52,7 +54,7 @@
     <!-- ============ Intro ============ -->
     <section class="view page intro" id="view-intro" aria-labelledby="intro-title">
       <div class="intro-text">
-        <p class="eyebrow">Quiz libéral · QuizLiberal.xyz</p>
+        <p class="eyebrow">Quiz libéral</p>
         <h1 id="intro-title" class="display">Diagnostic <span class="flame-text">libéral.</span></h1>
         <p class="lead">
           Pour vous aider à vous positionner, ou à jauger le degré de libéralisme de votre entourage,
@@ -64,6 +66,16 @@
           <li class="pill">Moins de 10 minutes</li>
           <li class="pill">Anonyme : rien n'est envoyé</li>
         </ul>
+        <div class="address">
+          <span class="address-label" id="address-label">L'adresse à retenir et à partager</span>
+          <span class="address-row">
+            <a class="address-url" href="https://www.quizliberal.xyz" aria-describedby="address-label">www.<wbr>quizliberal.xyz</a>
+            <button type="button" class="btn btn-secondary" data-action="copy-address">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg>
+              Copier
+            </button>
+          </span>
+        </div>
         <div class="actions" id="intro-actions">
           <button type="button" class="btn btn-accent btn-lg" data-action="start">
             Commencer le diagnostic
@@ -157,14 +169,6 @@
     </section>
 
   </main>
-
-  <footer class="site-footer">
-    <div class="flame-rule"></div>
-    <div class="page site-footer-row">
-      <span>Diagnostic libéral · <a href="https://www.quizliberal.xyz">QuizLiberal.xyz</a></span>
-      <a href="/">Mouvement des Libertariens</a>
-    </div>
-  </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>

@@ -118,10 +118,7 @@ kbd {
 @media (max-width: 420px) { .br-xs { display: inline; } }
 .header-tag { margin-left: auto; padding: .3rem .7rem; border-radius: 999px; background: var(--c-sunken); color: var(--c-muted); font-size: .8125rem; font-weight: 600; white-space: nowrap; }
 
-.site-footer { margin-top: 4rem; }
-.site-footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-top: 1.25rem; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); color: var(--c-muted); font-size: .875rem; }
-.site-footer a { color: inherit; }
-.site-footer a:hover { color: var(--c-ink); }
+main { padding-bottom: 4rem; }
 
 /* ---------- Intro ---------- */
 .intro { display: grid; gap: 2.5rem; padding-top: 3rem; align-items: start; }
@@ -130,6 +127,13 @@ kbd {
 .lead { margin-top: 1.25rem; max-width: 38rem; font-size: 1.125rem; color: var(--c-muted); }
 .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .pill { display: inline-flex; align-items: center; height: 2rem; padding: 0 .8rem; border-radius: 999px; background: var(--c-sunken); color: var(--c-muted); font-size: .875rem; font-weight: 600; }
+/* The short address of the page. */
+.address { margin-top: 1.75rem; padding: 1rem 1.25rem 1.1rem; max-width: 38rem; border: 1px solid var(--c-line); border-left: 5px solid var(--c-accent); border-radius: .75rem; background: var(--c-surface); box-shadow: var(--shadow); }
+.address-label { display: block; font-size: .875rem; font-weight: 600; color: var(--c-muted); }
+.address-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: .25rem; }
+.address-url { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.45rem, 6.4vw, 2.1rem); letter-spacing: -.02em; line-height: 1.2; color: var(--c-ink); text-decoration-color: var(--c-accent); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.address-url:hover { color: var(--c-link); }
+
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .share { margin-top: 1.5rem; }
 .result-body .share { margin: 0 0 1rem; }
