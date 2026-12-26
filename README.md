@@ -2,16 +2,17 @@
 
 **Diagnostic libéral**: 64 questions, one at a time, that place you on the *pyramide de la Liberté*, from étatiste to anarcho-capitaliste.
 
-Live at **https://www.libertarien.net/QuizLiberal/** (`www.quizliberal.xyz` redirects there).
+Live at **https://www.libertarien.net/QuizLiberal/** (`www.quizliberal.xyz` redirects there), and in English at **https://www.libertarien.net/QuizLiberal/en/**.
 
 ## How it works
 
 A static page with no server code and no database:
 
-- `site/index.html` holds the intro, quiz and result views (hash routes: none, `#questions`, `#resultat`).
-- `site/diagnostic.js` holds the 64 questions, their scoring letters and `diagnose()`. Answers are scored in the browser and saved in `localStorage`, so visitors can stop and resume. Nothing is sent anywhere.
+- `site/index.html` holds the intro, quiz and result views (hash routes: none, `#questions`, `#resultat`). `site/en/index.html` is the same page in English: a change to one is made in the other too.
+- `site/diagnostic.js` serves both pages. It holds the 64 questions in French and English, their scoring letters and `diagnose()`; `T` holds the other texts it displays. `<html lang>` decides the language, and the saved answers are shared, so visitors can switch language in the middle of the quiz. Answers are scored in the browser and saved in `localStorage`, so visitors can stop and resume. Nothing is sent anywhere.
+- `site/pyramide0.jpg` to `pyramide5.jpg` are the pictures of the results; the English ones end in `-en.jpg`.
 - `site/diagnostic.css` follows the libertarien.net design (flame gradient, IBM Plex Sans, Bricolage Grotesque) with light and dark modes.
-- `site/barre.js` is the top bar of libertarien.net, a copy of `barre.js` of the Naufrages project: change it there, copy it here and raise its `?v=` in `index.html`.
+- `site/barre.js` is the top bar of libertarien.net, a copy of `barre.js` of the Naufrages project: change it there, copy it here and raise its `?v=` in both pages.
 - `site/.htaccess` sets HTTPS and caching, and keeps libertarien.net's single-page fallback away from `/QuizLiberal/`.
 
 ## Preview locally
@@ -28,7 +29,7 @@ Then open http://localhost:8765/QuizLiberal/.
 .\deploy.ps1 -LibertarienUser <SiteGround SSH username of libertarien.net>
 ```
 
-This uploads `site/` to `public_html/QuizLiberal` over SSH. The previous version is saved in `~/quizliberal-backups/` on the server first. When you change `diagnostic.css` or `diagnostic.js`, bump its `?v=` number in `index.html` so browsers fetch the new file.
+This uploads `site/` to `public_html/QuizLiberal` over SSH. The previous version is saved in `~/quizliberal-backups/` on the server first. When you change `diagnostic.css` or `diagnostic.js`, bump its `?v=` number in `index.html` and `en/index.html` so browsers fetch the new file.
 
 `redirection-churchofzer/.htaccess` is the redirect left in the old `churchofzer.com/Diagnostic/` folder. [MIGRATION.md](MIGRATION.md) explains the move from churchofzer.com and the redirects in place.
 

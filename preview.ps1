@@ -13,7 +13,7 @@ while ($listener.IsListening) {
   try {
     if (-not $path.StartsWith('/QuizLiberal/')) { $res.StatusCode = 302; $res.RedirectLocation = '/QuizLiberal/'; $res.Close(); continue }
     $rel = $path.Substring('/QuizLiberal/'.Length)
-    if ($rel -eq '') { $rel = 'index.html' }
+    if ($rel -eq '' -or $rel.EndsWith('/')) { $rel += 'index.html' }
     $file = [IO.Path]::GetFullPath((Join-Path $Root $rel))
     if (-not $file.StartsWith($Root) -or -not (Test-Path $file -PathType Leaf)) { $res.StatusCode = 404; $res.Close(); continue }
     $bytes = [IO.File]::ReadAllBytes($file)

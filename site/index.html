@@ -6,8 +6,12 @@
   <title>Diagnostic libéral · Où vous situez-vous ?</title>
   <meta name="description" content="64 questions, moins de 10 minutes : situez-vous, ou jaugez votre entourage, sur la pyramide de la Liberté, de l'étatiste à l'anarcho-capitaliste.">
   <link rel="canonical" href="https://www.libertarien.net/QuizLiberal/">
+  <link rel="alternate" hreflang="fr" href="https://www.libertarien.net/QuizLiberal/">
+  <link rel="alternate" hreflang="en" href="https://www.libertarien.net/QuizLiberal/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.libertarien.net/QuizLiberal/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Diagnostic libéral · Où vous situez-vous ?">
   <meta property="og:description" content="64 questions, moins de 10 minutes : situez-vous sur la pyramide de la Liberté.">
   <meta property="og:url" content="https://www.libertarien.net/QuizLiberal/">
@@ -19,8 +23,8 @@
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="diagnostic.css?v=4">
-  <script src="diagnostic.js?v=3" defer></script>
+  <link rel="stylesheet" href="diagnostic.css?v=5">
+  <script src="diagnostic.js?v=4" defer></script>
   <script src="/partager.js?v=1" defer></script>
 </head>
 <body>
@@ -46,10 +50,15 @@
         <div class="progress-fill" id="progress-fill"></div>
       </div>
       <span class="quiz-bar-count" id="progress-count">0/64</span>
+      <nav class="lang" aria-label="Langue / Language"><span aria-current="true" title="Français">FR</span><a href="en/" data-lang lang="en" hreflang="en" title="English" aria-label="English">EN</a></nav>
     </div>
   </div>
 
   <main id="main">
+
+    <div class="page lang-row" id="lang-row">
+      <nav class="lang" aria-label="Langue / Language"><span aria-current="true">Français</span><a href="en/" data-lang lang="en" hreflang="en">English</a></nav>
+    </div>
 
     <!-- ============ Intro ============ -->
     <section class="view page intro" id="view-intro" aria-labelledby="intro-title">
