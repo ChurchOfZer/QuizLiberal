@@ -19,8 +19,9 @@
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="diagnostic.css?v=2">
-  <script src="diagnostic.js?v=1" defer></script>
+  <link rel="stylesheet" href="diagnostic.css?v=3">
+  <script src="diagnostic.js?v=2" defer></script>
+  <script src="/partager.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -69,6 +70,7 @@
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </div>
+        <mdl-partage class="share" adresse="https://www.quizliberal.xyz" titre="Où vous situez-vous sur la pyramide de la Liberté ? 64 questions, moins de 10 minutes."></mdl-partage>
         <noscript><p class="notice">Ce questionnaire a besoin de JavaScript pour fonctionner. Activez-le puis rechargez la page.</p></noscript>
       </div>
 
@@ -125,14 +127,11 @@
           <img id="pyramid-img" src="pyramide0.jpg" width="1280" height="720" alt="">
         </figure>
         <div class="result-body">
+          <mdl-partage centre class="share" id="share-result" adresse="https://www.quizliberal.xyz"></mdl-partage>
           <div class="result-actions">
             <button type="button" class="btn btn-secondary" data-action="review">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
               Revoir mes réponses
-            </button>
-            <button type="button" class="btn btn-secondary" data-action="share" id="btn-share">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>
-              <span>Partager le quiz</span>
             </button>
             <button type="button" class="btn btn-primary" data-action="restart">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>

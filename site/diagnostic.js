@@ -337,25 +337,9 @@
     el.ladder.setAttribute('aria-label', `Votre position sur la pyramide : ${LEVELS[r.level]}, niveau ${r.level + 1} sur ${LEVELS.length}`);
     $('ladder-caption').innerHTML = `Niveau <strong>${LEVELS[r.level]}</strong> · ${r.level + 1} sur ${LEVELS.length}`;
     el.pyramid.src = `pyramide${r.level}.jpg`;
+    $('share-result').setAttribute('titre', `D’après le Diagnostic libéral, je suis un ${r.short}. Et vous ?`);
     el.pyramid.alt = frenchSpacing(`Pyramide de la Liberté, de « Tous des communistes » en bas à HHH au sommet. Vous êtes : ${PYRAMID_ALT[r.level]}.`);
     el.resultTitle.focus({ preventScroll: true });
-  }
-
-  async function share() {
-    const url = 'https://www.quizliberal.xyz';
-    const r = allAnswered() ? diagnose(state.answers) : null;
-    const text = r
-      ? `D’après le Diagnostic libéral, je suis ${r.short}. Et vous ?`
-      : 'Où vous situez-vous sur la pyramide de la Liberté ? 64 questions, moins de 10 minutes.';
-    if (navigator.share) {
-      try { await navigator.share({ title: 'Diagnostic libéral', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
-    }
-    try {
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      toast('Lien copié dans le presse-papiers');
-    } catch (e) {
-      toast('Partagez ce lien : www.quizliberal.xyz');
-    }
   }
 
   let toastTimer = 0;
@@ -392,7 +376,6 @@
       case 'finish': if (allAnswered()) { state.done = true; save(); goTo('#resultat'); } break;
       case 'see-result': goTo('#resultat'); break;
       case 'review': state.index = 0; save(); goTo('#questions'); break;
-      case 'share': share(); break;
       default: break;
     }
   });
