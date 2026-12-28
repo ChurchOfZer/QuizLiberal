@@ -13,7 +13,7 @@ A static page with no server code and no database:
 - `site/pyramide0.jpg` to `pyramide5.jpg` are the pictures of the results; the English ones end in `-en.jpg`.
 - `site/apercu.png` and `apercu-en.png` are the pictures shown by social networks: snapshots of the two start pages. When a start page changes, run `.\apercu.ps1` and raise the `?v=` of `og:image` in both pages.
 - `site/diagnostic.css` follows the libertarien.net design (flame gradient, IBM Plex Sans, Bricolage Grotesque) with light and dark modes.
-- `site/barre.js` is the top bar of libertarien.net, a copy of `barre.js` of the Naufrages project: change it there, copy it here and raise its `?v=` in both pages.
+- The top bar is the one of libertarien.net: `/barre`, from the MDL project (`web/barre.js`, links in `web/menu.json`). Nothing to change here when the menu changes. In a local preview the page keeps its own simple header.
 - `site/.htaccess` sets HTTPS and caching, and keeps libertarien.net's single-page fallback away from `/QuizLiberal/`.
 
 ## Preview locally
